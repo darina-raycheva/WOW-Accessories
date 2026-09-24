@@ -1,21 +1,19 @@
 const products = [
   {
     id: 1,
-    name: 'Златисти statement обеци',
+    name: 'Златисти обеци',
     category: 'Обеци',
     code: 'WOW-001',
-    image: 'images/products/IMG_2476.jpeg',
+    image: 'images/products/055e0ff7-e7e7-4cea-bf4a-43d827f082fa.jpg',
     description: 'Модел, който добавя блясък и характер към всяка визия.',
-    featured: true
   },
   {
     id: 2,
     name: 'Деликатно колие',
     category: 'Колиета',
     code: 'WOW-002',
-    image: 'images/products/IMG_2477.jpeg',
+    image: 'images/products/114667b2-3a15-4617-973f-7507e7ce249c.jpg',
     description: 'Леко, елегантно и универсално колие за ежедневен стил.',
-    featured: true
   },
   {
     id: 3,
@@ -24,7 +22,6 @@ const products = [
     code: 'WOW-003',
     image: 'images/products/IMG_2954.JPG',
     description: 'Гривна с силно присъствие и модерна, визуално богата форма.',
-    featured: true
   },
   {
     id: 4,
@@ -33,7 +30,6 @@ const products = [
     code: 'WOW-004',
     image: 'images/products/IMG_2880.JPG',
     description: 'Минимален, но изразителен модел с женствен блясък.',
-    featured: true
   },
   {
     id: 5,
@@ -42,16 +38,14 @@ const products = [
     code: 'WOW-005',
     image: 'images/products/IMG_2916.JPG',
     description: 'Изчистен модел с богат финал и заметен акцент.',
-    featured: false
   },
   {
     id: 6,
-    name: 'Бижутерна гривна',
-    category: 'Гривни',
+    name: 'Комплект фиби с перли',
+    category: 'Аксесоари',
     code: 'WOW-006',
-    image: 'images/products/IMG_2475.png',
-    description: 'Елегантна гривна, която подчертава ръката и допълва визията.',
-    featured: false
+    image: 'images/products/049f3997-b8c2-4e00-adc7-c6e4d2b86e44.jpg',
+    description: 'Деликатен комплект с перлен акцент за завършен и женствен стил.',
   },
   {
     id: 7,
@@ -60,7 +54,6 @@ const products = [
     code: 'WOW-007',
     image: 'images/products/65a4c397-19b3-4cae-8496-22e75d3b6052.jpg',
     description: 'Модерно и стилно решение за ежедневна носия.',
-    featured: false
   },
   {
     id: 8,
@@ -69,22 +62,20 @@ const products = [
     code: 'WOW-008',
     image: 'images/products/download.jpg',
     description: 'Комбинация от допълнителни детайли, които обогатяват образа.',
-    featured: false
   }
 ];
 
 const categories = ['Всички', 'Обеци', 'Колиета', 'Гривни', 'Пръстени', 'Аксесоари'];
 const categoryCards = [
-  { name: 'Обеци', image: 'images/products/IMG_2880.JPG' },
-  { name: 'Колиета', image: 'images/products/IMG_2916.JPG' },
+  { name: 'Обеци', image: 'images/products/055e0ff7-e7e7-4cea-bf4a-43d827f082fa.jpg' },
+  { name: 'Колиета', image: 'images/products/114667b2-3a15-4617-973f-7507e7ce249c.jpg' },
   { name: 'Гривни', image: 'images/products/IMG_2954.JPG' },
   { name: 'Пръстени', image: 'images/products/65a4c397-19b3-4cae-8496-22e75d3b6052.jpg' },
-  { name: 'Аксесоари', image: 'images/products/download.jpg' }
+  { name: 'Аксесоари', image: 'images/products/049f3997-b8c2-4e00-adc7-c6e4d2b86e44.jpg' }
 ];
 
 const filterBar = document.getElementById('filter-bar');
 const catalogGrid = document.getElementById('catalog-grid');
-const featuredGrid = document.getElementById('featured-grid');
 const categoryGrid = document.getElementById('category-grid');
 const navLinks = document.querySelector('.nav-links');
 const navToggle = document.querySelector('.nav-toggle');
@@ -142,29 +133,6 @@ function renderFilters() {
       renderFilters();
       renderCatalog();
     });
-  });
-}
-
-function renderFeaturedProducts() {
-  featuredGrid.innerHTML = products
-    .filter((product) => product.featured)
-    .map(
-      (product) => `
-        <article class="product-card">
-          <img src="${product.image}" alt="${product.name}" />
-          <div class="product-meta">
-            <h3>${product.name}</h3>
-            <p>${product.category}</p>
-            <span>${product.code}</span>
-          </div>
-          <button type="button" data-product-id="${product.id}">Виж модела</button>
-        </article>
-      `
-    )
-    .join('');
-
-  featuredGrid.querySelectorAll('[data-product-id]').forEach((button) => {
-    button.addEventListener('click', () => openProduct(Number(button.dataset.productId)));
   });
 }
 
@@ -250,5 +218,4 @@ copyCodeBtn.addEventListener('click', copyProductCode);
 
 renderCategoryCards();
 renderFilters();
-renderFeaturedProducts();
 renderCatalog();

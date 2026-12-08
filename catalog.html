@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Разгледай аксесоарите в каталога на WOW Accessories. Потърси по име, категория или код и пиши ни за цена и поръчка."
+    />
+    <meta property="og:title" content="Каталог | WOW Accessories" />
+    <meta property="og:description" content="Намери аксесоара, който ще направи визията ти малко по-специална." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/brand/wow-logo.png" />
+    <meta property="og:image:alt" content="Лого на WOW Accessories" />
+    <meta name="theme-color" content="#fffcfa" />
+    <link rel="icon" type="image/png" href="images/brand/wow-logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Каталог | WOW Accessories</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Основна навигация">
+        <a href="index.html" class="brand" aria-label="WOW Accessories — начало">
+          <img src="images/brand/wow-logo.png" alt="WOW Accessories" width="160" height="160" />
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Отвори менюто"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <div id="primary-navigation" class="nav-links">
+          <a href="index.html">Начало</a>
+          <a href="index.html#categories">Категории</a>
+          <a href="catalog.html" aria-current="page">Каталог</a>
+          <a href="index.html#about">За WOW</a>
+          <a href="index.html#order">Как да поръчам</a>
+        </div>
+        <a href="#catalog" class="button button-primary header-cta">Разгледай моделите <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+
+    <main id="catalog" class="catalog-page container">
+      <div class="catalog-intro">
+        <p class="section-kicker">Каталог WOW Accessories</p>
+        <h1>Разкрий своя WOW</h1>
+        <p>Твоят стил. Твоите детайли. Твоят WOW.</p>
+      </div>
+
+      <section class="catalog-tools" aria-label="Търсене и филтриране на модели">
+        <div class="catalog-tools-top">
+          <label class="search-field">
+            <span class="visually-hidden">Търси по име, категория или код</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="product-search" type="search" placeholder="Търси модел или код" autocomplete="off" />
+          </label>
+          <p id="product-count" class="product-count" aria-live="polite"></p>
+        </div>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Филтри по категория"></div>
+      </section>
+
+      <section aria-label="Модели в каталога">
+        <div id="catalog-grid" class="product-grid catalog-grid"></div>
+        <button id="load-more-products" type="button" class="button button-secondary load-more-button" aria-controls="catalog-grid" hidden>
+          Покажи още модели
+        </button>
+        <div id="empty-state" class="empty-state" hidden>
+          <p>Не открихме подходящ модел.</p>
+          <button id="reset-filters" type="button" class="button button-secondary">Изчисти търсенето и филтрите</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="index.html" class="footer-brand" aria-label="WOW Accessories — начало">
+          <img src="images/brand/wow-logo.png" alt="WOW Accessories" width="160" height="160" loading="lazy" />
+        </a>
+        <nav class="footer-links" aria-label="Навигация във футъра">
+          <a href="index.html">Начало</a><a href="index.html#categories">Категории</a><a href="catalog.html">Каталог</a><a href="index.html#about">За WOW</a><a href="index.html#order">Как да поръчам</a>
+        </nav>
+        <p class="footer-copyright">© WOW Accessories</p>
+      </div>
+    </footer>
+
+    <div id="product-modal" class="modal-overlay" aria-hidden="true" inert>
+      <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title" tabindex="-1">
+        <button type="button" class="close-modal" aria-label="Затвори подробностите за модела">×</button>
+        <div class="modal-media">
+          <img id="modal-image" alt="" />
+          <div id="modal-gallery" class="modal-gallery" aria-label="Снимки на модела"></div>
+        </div>
+        <div class="modal-content">
+          <p id="modal-category" class="section-kicker"></p>
+          <h2 id="product-title"></h2>
+          <p id="modal-code" class="modal-code"></p>
+          <p id="modal-description" class="modal-copy"></p>
+          <p class="modal-prompt">Хареса си този модел? Изпрати ни неговия код и ще ти дадем информация за цена, наличност и доставка.</p>
+          <div class="modal-actions">
+            <a href="https://www.instagram.com/wow.accessories.shop/" target="_blank" rel="noopener noreferrer" class="button button-primary">Пиши ни в Instagram</a>
+            <a href="https://www.facebook.com/wow_handmade_shop/" target="_blank" rel="noopener noreferrer" class="button button-secondary">Пиши ни във Facebook</a>
+          </div>
+          <button id="copy-code-btn" type="button" class="copy-button">Копирай кода</button>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
